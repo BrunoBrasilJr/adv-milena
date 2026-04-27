@@ -1,0 +1,243 @@
+.sobre {
+  background: var(--cream);
+  padding: var(--space-32) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.sobre::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-20);
+  align-items: center;
+}
+
+/* Image column */
+.imageCol {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.imageFrame {
+  position: relative;
+  width: 400px;
+  height: 520px;
+  border-radius: var(--radius-lg);
+  overflow: visible;
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, var(--navy-700) 0%, var(--navy-900) 100%);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  position: relative;
+  z-index: 1;
+}
+
+.imagePlaceholder span {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: rgba(250, 248, 243, 0.4);
+  font-style: italic;
+}
+
+.frameAccent {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  right: 12px;
+  bottom: 12px;
+  border: 2px solid var(--gold-400);
+  border-radius: var(--radius-lg);
+  z-index: 0;
+  opacity: 0.4;
+}
+
+.frameAccent2 {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-300));
+  border-radius: var(--radius-md);
+  z-index: 0;
+  opacity: 0.15;
+}
+
+/* OAB Badge */
+.oabBadge {
+  position: absolute;
+  bottom: -16px;
+  right: -8px;
+  background: var(--navy-900);
+  color: var(--cream);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-lg);
+  z-index: 2;
+}
+
+.oabIcon {
+  width: 40px;
+  height: 40px;
+  background: rgba(212, 168, 67, 0.15);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-400);
+  flex-shrink: 0;
+}
+
+.oabBadge strong {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+.oabBadge span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: rgba(250, 248, 243, 0.5);
+}
+
+/* Content column */
+.contentCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.bio {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* Diferenciais */
+.diferenciais {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.diferencial {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(212, 168, 67, 0.12);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.diferencial:hover {
+  border-color: rgba(212, 168, 67, 0.35);
+  box-shadow: var(--shadow-sm);
+}
+
+.diferencialIcon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, rgba(212, 168, 67, 0.12), rgba(212, 168, 67, 0.06));
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-500);
+  flex-shrink: 0;
+}
+
+.diferencialTitulo {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--navy-900);
+  margin-bottom: var(--space-1);
+}
+
+.diferencialTexto {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* CTA */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--navy-900);
+  text-decoration: none;
+  border-bottom: 2px solid var(--gold-400);
+  padding-bottom: 2px;
+  transition: color var(--transition-fast), gap var(--transition-fast);
+  width: fit-content;
+}
+
+.cta:hover {
+  color: var(--gold-600);
+  gap: var(--space-3);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .imageFrame {
+    width: 320px;
+    height: 420px;
+  }
+}
+
+@media (max-width: 768px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+
+  .imageFrame {
+    width: 280px;
+    height: 360px;
+  }
+
+  .oabBadge {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

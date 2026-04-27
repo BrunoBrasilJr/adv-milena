@@ -1,0 +1,280 @@
+.section {
+  position: relative;
+  padding: var(--space-32) 0;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bgGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--navy-700) 100%);
+}
+
+.bgPattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 0% 100%, rgba(212, 168, 67, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 100% 0%, rgba(212, 168, 67, 0.05) 0%, transparent 40%);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+/* Content */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.titulo {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.15;
+}
+
+.titulo em {
+  font-style: italic;
+  color: var(--gold-300);
+}
+
+.sub {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  color: rgba(250, 248, 243, 0.65);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+/* Contatos */
+.contatos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.contatoWhats,
+.contatoEmail {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: background var(--transition-base), transform var(--transition-fast);
+}
+
+.contatoWhats {
+  background: rgba(37, 211, 102, 0.1);
+  border: 1px solid rgba(37, 211, 102, 0.2);
+}
+
+.contatoWhats:hover {
+  background: rgba(37, 211, 102, 0.18);
+  transform: translateX(4px);
+}
+
+.contatoEmail {
+  background: rgba(212, 168, 67, 0.08);
+  border: 1px solid rgba(212, 168, 67, 0.2);
+}
+
+.contatoEmail:hover {
+  background: rgba(212, 168, 67, 0.14);
+  transform: translateX(4px);
+}
+
+.contatoIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contatoWhats .contatoIcon {
+  background: rgba(37, 211, 102, 0.15);
+  color: #25d366;
+}
+
+.contatoEmail .contatoIcon {
+  background: rgba(212, 168, 67, 0.12);
+  color: var(--gold-400);
+}
+
+.contatoWhats strong,
+.contatoEmail strong {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+.contatoWhats span,
+.contatoEmail span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: rgba(250, 248, 243, 0.55);
+}
+
+.arrow {
+  margin-left: auto;
+  color: rgba(250, 248, 243, 0.3);
+  flex-shrink: 0;
+}
+
+/* Horário */
+.horario {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: rgba(250, 248, 243, 0.4);
+}
+
+.horario svg {
+  flex-shrink: 0;
+}
+
+.horario span {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+/* Card */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  box-shadow: 0 24px 64px rgba(10, 22, 40, 0.4);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid rgba(212, 168, 67, 0.15);
+}
+
+.cardIcon {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, rgba(212, 168, 67, 0.12), rgba(212, 168, 67, 0.06));
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-500);
+  flex-shrink: 0;
+}
+
+.cardHeader strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--navy-900);
+  line-height: 1.2;
+}
+
+.cardHeader span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.cardItems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cardItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.check {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy-900);
+  flex-shrink: 0;
+}
+
+.cardItem span {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.cardBtn {
+  display: block;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--navy-900);
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: var(--shadow-gold);
+  letter-spacing: 0.02em;
+}
+
+.cardBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(212, 168, 67, 0.45);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    max-width: 100%;
+  }
+}
